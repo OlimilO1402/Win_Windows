@@ -65,10 +65,10 @@ Public Declare Sub DrawStatusText Lib "comctl32" Alias "DrawStatusTextA" (ByVal 
 
 'Also used w/ SB_GETRECT below
 Public Type RECT
-   Left As Long
-   Top As Long
-   Right As Long
-   Bottom As Long
+    Left As Long
+    Top As Long
+    Right As Long
+    Bottom As Long
  End Type
 
 'uFlags text drawing operation values:

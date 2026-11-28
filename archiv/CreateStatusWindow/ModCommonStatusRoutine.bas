@@ -11,36 +11,19 @@ Option Explicit
 '               online service, or distribute as source
 '               on any media without express permission.
 ''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''''
-Public Declare Function DestroyWindow Lib "user32" _
-  (ByVal hWnd As Long) As Long
+Public Declare Function DestroyWindow Lib "user32" (ByVal hWnd As Long) As Long
 
-Public Declare Function IsWindow Lib "user32" _
-  (ByVal hWnd As Long) As Long
+Public Declare Function IsWindow Lib "user32" (ByVal hWnd As Long) As Long
 
-Public Declare Function MoveWindow Lib "user32" _
-  (ByVal hWnd As Long, _
-   ByVal x As Long, ByVal y As Long, _
-   ByVal nWidth As Long, ByVal nHeight As Long, _
-   ByVal bRepaint As Long) As Long
+Public Declare Function MoveWindow Lib "user32" (ByVal hWnd As Long, ByVal x As Long, ByVal y As Long, ByVal nWidth As Long, ByVal nHeight As Long, ByVal bRepaint As Long) As Long
 
-Public Declare Function SendMessage Lib "user32" _
-   Alias "SendMessageA" _
-  (ByVal hWnd As Long, _
-   ByVal wMsg As Long, _
-   wParam As Any, _
-   lParam As Any) As Long
+Public Declare Function SendMessage Lib "user32" Alias "SendMessageA" (ByVal hWnd As Long, ByVal wMsg As Long, wParam As Any, lParam As Any) As Long
 
 'The data type for lpRect was changed from "As RECT" to
 '"As Any" to allow a null pointer to be passed (i.e. ByRef 0)
 'BTW the RECT structure is declared in MStatusDefs
-Public Declare Function InvalidateRect Lib "user32" _
-  (ByVal hWnd As Long, _
-   lpRect As Any, _
-   ByVal bErase As Long) As Long
-
-Public Declare Function GetWindowRect Lib "user32" _
-  (ByVal hWnd As Long, _
-   lpRect As RECT) As Long
+Public Declare Function InvalidateRect Lib "user32" (ByVal hWnd As Long, lpRect As Any, ByVal bErase As Long) As Long
+Public Declare Function GetWindowRect Lib "user32" (ByVal hWnd As Long, lpRect As RECT) As Long
 
 
 Public Function GetParts(hStatBar As Long) As Integer
@@ -53,10 +36,7 @@ Public Function GetParts(hStatBar As Long) As Integer
 End Function
 
 
-Public Sub SetText(hStatBar As Long, _
-                   bPart As Byte, _
-                   wNewDrawOp As Integer, _
-                   sText As String)
+Public Sub SetText(hStatBar As Long, bPart As Byte, wNewDrawOp As Integer, sText As String)
   
    'Sets the specified part's text.
   '
@@ -80,9 +60,7 @@ Public Sub SetText(hStatBar As Long, _
 End Sub
 
 
-Public Function GetCurDrawOp(hStatBar As Long, _
-                             bPart As Byte, _
-                             fRtnString As Boolean) As Integer 'String 'wieso String????
+Public Function GetCurDrawOp(hStatBar As Long, bPart As Byte, fRtnString As Boolean) As Integer 'String 'wieso String????
   
    'Returns the current text drawing operation for the specified part.
    '

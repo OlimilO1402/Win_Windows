@@ -10,17 +10,18 @@ Begin VB.Form Form1
    ScaleWidth      =   9615
    StartUpPosition =   3  'Windows-Standard
    Begin VB.PictureBox Picture1 
+      Align           =   2  'Unten ausrichten
       Appearance      =   0  '2D
       BorderStyle     =   0  'Kein
       FillColor       =   &H8000000F&
       ForeColor       =   &H8000000F&
-      Height          =   270
-      Left            =   120
-      ScaleHeight     =   270
-      ScaleWidth      =   8835
+      Height          =   510
+      Left            =   0
+      ScaleHeight     =   510
+      ScaleWidth      =   9615
       TabIndex        =   16
-      Top             =   5040
-      Width           =   8835
+      Top             =   4920
+      Width           =   9615
    End
    Begin VB.CommandButton Command5 
       Caption         =   "Command5"
@@ -122,6 +123,7 @@ Begin VB.Form Form1
       Left            =   1800
       TabIndex        =   4
       Top             =   960
+      Value           =   1  'Aktiviert
       Width           =   855
    End
    Begin VB.CheckBox Check1 
@@ -218,7 +220,8 @@ Private Sub Command1_Click()
   'Creates a status bar. The specified text is placed in
   'the one and only part (aka Comctl32.ocx "Panel").
   'Is a bit simpler to call than CreateWindowEx()...
-   hStatBar = CreateStatusWindow(GetStyles(), "A status bar...", Me.hWnd, 0)
+   'hStatBar = CreateStatusWindow(GetStyles(), "A status bar...", Me.hWnd, 0)
+   hStatBar = CreateStatusWindow(GetStyles(), "A status bar...", Picture1.hWnd, 0)
   
    If hStatBar Then
    
@@ -233,7 +236,7 @@ Private Sub Command1_Click()
      'pixels wide & extends to the right edge of the status bar.
      '(the SetParts() proc way below doesn't provide for setting
      'individual part widths)
-      adwParts(0) = ScaleWidth - 100
+      adwParts(0) = ScaleWidth / 2 ' - 100
       adwParts(1) = -1
    
      'wParam = number of parts
@@ -253,6 +256,11 @@ Private Sub Command1_Click()
      MsgBox "Uh oh..."
   End If
 
+End Sub
+
+
+Private Sub Picture1_Resize()
+    MoveWindow hStatBar, 0, ScaleHeight - 40, ScaleWidth, 40, True
 End Sub
 
 
@@ -347,3 +355,4 @@ Dim L As Single, T As Single, W As Single, H As Single
   H = Picture1.Height
   Picture1.Move L, T, W, H
 End Sub
+

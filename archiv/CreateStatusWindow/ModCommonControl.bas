@@ -44,12 +44,11 @@ Public Declare Sub InitCommonControls Lib "comctl32" ()
 'control dynamic-link library.
 'Returns TRUE (non-zero) if successful, or FALSE otherwise.
 'Began being exported with Comctl32.dll version 4.7 (IE3.0 & later).
-Public Declare Function InitCommonControlsEx Lib "comctl32" _
-      (lpInitCtrls As tagINITCOMMONCONTROLSEX) As Boolean
+Public Declare Function InitCommonControlsEx Lib "comctl32" (lpInitCtrls As tagINITCOMMONCONTROLSEX) As Boolean
 
 Public Type tagINITCOMMONCONTROLSEX   ' icc
-   dwSize As Long   ' size of this structure
-   dwICC As Long    ' flags indicating which classes to be initialized.
+    dwSize As Long   ' size of this structure
+    dwICC  As Long    ' flags indicating which classes to be initialized.
 End Type
 
   
